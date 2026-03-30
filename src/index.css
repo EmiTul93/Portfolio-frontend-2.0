@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-darkBg: #0f172a;
+  --color-darkCard: #1e293b;
+  --color-accent: #06b6d4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-darkBg);
+  color: #f8fafc;
+}
