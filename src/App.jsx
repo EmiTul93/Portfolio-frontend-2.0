@@ -1,8 +1,10 @@
+import {motion} from 'framer-motion';
 import React, { useState } from 'react';
 import { translations } from './translations';
 import { Mail, Download } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import profilePic from './assets/profile-pic.png';
+
 
 // Import dei componenti
 import About from './components/About';
@@ -28,59 +30,72 @@ function App() {
       {/* NAVBAR: Passiamo lang, la funzione per cambiarla e il pezzetto 'nav' */}
       <Navbar lang={lang} setLang={setLang} t={t.nav || {}} />
 
-      {/* HERO SECTION */}
+      {/* HERO SECTION ANIMATA*/}
       <main id="home" className="max-w-6xl mx-auto px-6 pt-32 pb-32 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-        
-        {/* Testo Sinistra */}
-        <div className="flex-1 space-y-6 text-center md:text-left">
-          <p className="text-accent font-medium tracking-wide uppercase text-sm">
-            {t.hero?.welcome || "Welcome"}
-          </p>
-          <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight">
-            {t.hero?.title || "Hi, I'm"} <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500">Emidio Tullio</span>
-          </h1>
-          <h2 className="text-2xl md:text-3xl font-semibold text-slate-400">
-            {t.hero?.subtitle || "Developer"}
-          </h2>
-          
-          <p className="text-slate-400 text-lg max-w-xl leading-relaxed mx-auto md:mx-0">
-            {t.hero?.description || "I build digital experiences."}
-          </p>
+  
+  {/* Testo Sinistra */}
+  <motion.div 
+    initial={{ opacity: 0, x: -50 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.8, ease: "easeOut" }}
+    className="flex-1 space-y-6 text-center md:text-left"
+  >
+    <motion.p 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.2 }}
+      className="text-accent font-medium tracking-wide uppercase text-sm"
+    >
+      {t.hero?.welcome}
+    </motion.p>
+    
+    <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight">
+      {t.hero?.title} <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500">Emidio Tullio</span>
+    </h1>
+    
+    <motion.h2 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.4 }}
+      className="text-2xl md:text-3xl font-semibold text-slate-400"
+    >
+      {t.hero?.subtitle}
+    </motion.h2>
+    
+    <p className="text-slate-400 text-lg max-w-xl leading-relaxed mx-auto md:mx-0">
+      {t.hero?.description}
+    </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 justify-center md:justify-start">
-            <button className="flex items-center gap-2 bg-accent hover:bg-cyan-400 text-slate-900 px-6 py-3 rounded-lg font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-cyan-500/30">
-              <Download size={20} />
-              {t.hero?.cv || "Download CV"}
-            </button>
-            <a href="#portfolio" className="flex items-center gap-2 border border-slate-600 hover:border-accent hover:text-accent px-6 py-3 rounded-lg font-bold transition-all">
-              {t.hero?.work || "View Work"}
-            </a>
-          </div>
+    {/* Pulsanti con effetto Hover */}
+    <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 justify-center md:justify-start">
+      <motion.button 
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className="flex items-center gap-2 bg-accent hover:bg-cyan-400 text-slate-900 px-6 py-3 rounded-lg font-bold transition-all shadow-lg shadow-cyan-500/30"
+      >
+        <Download size={20} />
+        {t.hero?.cv}
+      </motion.button>
+    </div>
+  </motion.div>
 
-          {/* Social Icons */}
-          <div className="flex items-center gap-6 pt-8 justify-center md:justify-start text-slate-400">
-            <a href="https://github.com/EmiTul93" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
-              <FaGithub size={24} />
-            </a>
-            <a href="https://www.linkedin.com/in/emidio-tullio-a52aa1256/" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
-              <FaLinkedin size={24} />
-            </a>
-            <a href="mailto:emidio.tul@gmail.com" className="hover:text-accent transition-colors">
-              <Mail size={24} />
-            </a>
-          </div>
-        </div>
-
-        {/* Immagine Destra */}
-        <div className="flex-1 flex justify-center md:justify-end">
-          <div className="relative w-72 h-72 md:w-96 md:h-96">
-            <div className="absolute inset-0 bg-accent rounded-full blur-3xl opacity-20 animate-pulse"></div>
-            <div className="relative w-full h-full rounded-full border-2 border-slate-700 bg-slate-800 overflow-hidden flex items-center justify-center">
-              <img src={profilePic} alt="Emidio Tullio" className="w-full h-full object-cover object-top" />
-            </div>
-          </div>
-        </div>
-      </main>
+  {/* Immagine Destra con Floating Effect */}
+  <motion.div 
+    initial={{ opacity: 0, scale: 0.8 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 1 }}
+    className="flex-1 flex justify-center md:justify-end"
+  >
+    <motion.div 
+      animate={{ y: [0, -15, 0] }}
+      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      className="relative w-72 h-72 md:w-96 md:h-96"
+    >
+      <div className="absolute inset-0 bg-accent rounded-full blur-3xl opacity-20"></div>
+      <img src={profilePic} alt="Emidio" className="relative w-full h-full rounded-full border-2 border-slate-700 bg-slate-800 object-cover object-top" />
+    </motion.div>
+  </motion.div>
+</main>
 
       {/* SEZIONI CON TRADUZIONI: Passiamo i pezzi specifici (es. t.about) */}
       <section id="about">
