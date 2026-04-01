@@ -25,7 +25,7 @@ export const translations = {
       // Spazi aggiunti alla fine delle stringhe per evitare che le parole si attacchino agli span colorati
       p1_1: "I'm primarily a ", 
       p1_front: "Front-End developer",
-      p1_2: ", with a strong focus on ",
+      p1_2: " with a strong focus on ",
       p1_react: "React and Tailwind CSS",
       p1_3: " — but my journey started with ",
       p1_back: "Backend development",
@@ -109,7 +109,7 @@ export const translations = {
       val_status: "Aperto a nuove opportunità",
       p1_1: "Sono principalmente uno ",
       p1_front: "sviluppatore Front-End",
-      p1_2: ", con un forte focus su ",
+      p1_2: " con un forte focus su ",
       p1_react: "React e Tailwind CSS",
       p1_3: " — ma il mio percorso è iniziato con lo ",
       p1_back: "sviluppo Backend",
