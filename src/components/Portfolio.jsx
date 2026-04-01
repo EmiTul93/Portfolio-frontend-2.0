@@ -18,7 +18,7 @@ export default function Portfolio({ t }) {
       // Stack basato su React 19 e Vite
       tech: ['React 19', 'Tailwind CSS', 'Vite', 'AOS'], 
       image: medicalPic,
-      liveDemo: '#' 
+      liveDemo: 'https://portfolio-psicologa-template.netlify.app/' 
     },
     {
       id: 2,
@@ -27,7 +27,7 @@ export default function Portfolio({ t }) {
       // Stack basato su Vanilla JS modulare
       tech: ['JavaScript ES6+', 'Tailwind CSS', 'HTML5', 'Component-based JS'], 
       image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop', 
-      liveDemo: '#' 
+      liveDemo: 'https://dalciociaro-restaurant.netlify.app/' 
     },
     {
   id: 3,
@@ -35,7 +35,7 @@ export default function Portfolio({ t }) {
   description: t.projects[2].desc,
   tech: ['React', 'Tailwind CSS', 'Recharts', 'Axios', 'Framer Motion'],
   image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop', 
-  liveDemo: '#' 
+  liveDemo: 'https://dashboard-crypto-market.netlify.app/' 
 }
   ];
 
