@@ -60,13 +60,6 @@ export default function About({ t }) {
                 {t.p3_1} <span className="text-white font-semibold underline decoration-accent/30 underline-offset-4">{t.p3_creator}</span> {t.p3_2}
               </p>
 
-              {/* Paragrafo Logistica */}
-              <p className="pt-6 border-t border-slate-800/50 mt-6 text-slate-300">
-                {t.p4_1} <span className="text-white font-bold">{t.p4_bulgaria}</span>, {t.p4_2}
-                <span className="text-accent font-medium ml-1"> {t.p4_remote} </span> 
-                {t.p4_3} <span className="text-white font-bold ml-1 italic underline decoration-accent/50 underline-offset-4">{t.p4_relocate}</span> 
-                {t.p4_4} <span className="text-accent font-medium">{t.p4_italy}</span> {t.p4_5}
-              </p>
             </div>
           </div>
 
